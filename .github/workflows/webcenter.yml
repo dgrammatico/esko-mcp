@@ -49,6 +49,7 @@ jobs:
 
   image:
     # Builds the remote-edition container and publishes it to GitHub's container registry (private, like this repo).
+    # Unused. main build is .mcpb.
     needs: build-test-package
     runs-on: ubuntu-latest
     steps:
