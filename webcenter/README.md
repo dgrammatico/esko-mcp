@@ -11,6 +11,8 @@ Two versions from one codebase:
 
 Remote auth modes (`MCP_AUTH_MODE`): `entra` (Microsoft sign-in and a called WebCenter service acc), `oauth` (each user has WebCenter OAuth token passed through, needs WebCenter 26.07+), `service` (API key for testing only). NOTE: No `webcenter_download_document` in the remote version.
 
+On WC version: ANYTHING EARLIER THAN 26.07 DOES NOT SUPPORT OAUTH
+
 ## Tools
 
 | Tool | SDK call(s) | Use |
