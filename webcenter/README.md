@@ -1,4 +1,4 @@
-# Esko WebCenter MCP server (read-only)
+# Esko WebCenter MCP server
 
 Gives AI assistants read-only access to Esko WebCenter through the WebCenter SDK (JSP calls over HTTPS). Built from the *WebCenter 26.07 SDK* and verified against `domain.esko-saas.com` (WebCenter 25.07).
 
