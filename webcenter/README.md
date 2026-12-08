@@ -7,7 +7,7 @@ Two versions from one codebase:
 | version | Entry point |   | Guide |
 |---|---|---|---|
 | Desktop | `src/index.ts` → `server/index.js` (stdio) | Claude Desktop extension (`.mcpb`); uses each user's own WebCenter login | [INSTALL-WebCenter.md](../docs/INSTALL-WebCenter.md) |
-| Remote | `src/http.ts` → `server/http.js` (Streamable HTTP) | Copilot Studio / Microsoft 365 Copilot, hosted on Azure Container Apps (container image available at `ghcr.io/dgrammatico/esko-webcenter-mcp`) or a Windows VM | [COPILOT-SETUP.md](../docs/COPILOT-SETUP.md) |
+| Remote | `src/http.ts` → `server/http.js` (Streamable HTTP) | Hosted on Azure Container Apps (container image available at `ghcr.io/dgrammatico/esko-webcenter-mcp`) or a Windows VM | |
 
 Remote auth modes (`MCP_AUTH_MODE`): `entra` (Microsoft sign-in and a called WebCenter service acc), `oauth` (each user has WebCenter OAuth token passed through, needs WebCenter 26.07+), `service` (API key for testing only). NOTE: No `webcenter_download_document` in the remote version.
 

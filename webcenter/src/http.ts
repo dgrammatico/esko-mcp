@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Remote (hosted) WebCenter MCP server: MCP over Streamable HTTP, for Copilot Studio / Microsoft 365 Copilot.
+// Remote (hosted) WebCenter MCP server: MCP over Streamable HTTP.
 //
 // Auth modes (MCP_AUTH_MODE):
-//   entra   Callers sign in with their Microsoft work account (Entra ID); Copilot sends the Entra access token as
+//   entra   Callers sign in with their Microsoft work account (Entra ID); the Entra access token is sent as
 //           "Authorization: Bearer <token>" and the server verifies it (signature, issuer, audience, expiry, optional
 //           app role). WebCenter calls run as one service account (WEBCENTER_USERNAME / WEBCENTER_PASSWORD), and every
 //           tool call is logged with the signed-in user's name. Works with any WebCenter version.
@@ -176,7 +176,7 @@ async function authenticate(req: http.IncomingMessage, res: http.ServerResponse)
     return undefined;
   }
   const e = entryFor(hash(token), { ...base, oauthToken: token, username: undefined, password: undefined, ssoiid: undefined });
-  // Check the token with WebCenter once, so an expired token gets a proper 401 (Copilot then refreshes it).
+  // Check the token with WebCenter once, so an expired token gets a proper 401.
   e.verified ??= e.client.verifyLogin().catch((err) => {
     clients.delete(hash(token));
     throw err;

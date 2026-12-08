@@ -42,7 +42,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip ../docs/INSTALL-WebCenter.md ../docs/COPILOT-SETUP.md \
+          gh release create "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip ../docs/INSTALL-WebCenter.md \
             --title "Esko WebCenter MCP ${GITHUB_REF_NAME#webcenter-v}" \
             --notes-file ../docs/RELEASE-NOTES-WebCenter.md || \
           gh release upload "$GITHUB_REF_NAME" dist/*.mcpb dist/*.zip --clobber

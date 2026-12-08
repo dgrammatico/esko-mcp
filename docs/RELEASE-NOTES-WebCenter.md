@@ -1,12 +1,5 @@
 ## Esko WebCenter MCP 1.2.1
 
-remote zip now has a `copilot-agent` folder that builds a **declarative agent** called **WebCenter** for Microsoft 365 Copilot
-- It calls the hosted server through an MCP plugin.
-- Entra is used for sign in.
--  `build-agent-package.ps1` builds the zip package upload to host.
-- See `COPILOT-SETUP.md`
-
-Other changes:
 - `deploy-containerapp.ps1 -AddAudience <uri>` adds an accepted token audience without redeploying or re-entering secrets.
 - `-Audience` (both scripts) now accepts a comma-separated list.
 
@@ -14,7 +7,7 @@ Other changes:
 
 - **Azure Container Apps (recommended):** deploy script for hosting on azure app service/container apps
 - **Windows VM:** deploy script for hosting on azure VM. contains auth certificate and https.
-- Setup: `COPILOT-SETUP.md`. Script: `esko-webcenter-remote-1.2.0.zip`. Container image: `ghcr.io/dgrammatico/esko-webcenter-mcp:1.2.0`.
+- Script: `esko-webcenter-remote-1.2.0.zip`. Container image: `ghcr.io/dgrammatico/esko-webcenter-mcp:1.2.0`.
 
 
 ## Esko WebCenter MCP 1.1.1

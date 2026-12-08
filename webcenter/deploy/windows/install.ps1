@@ -15,7 +15,7 @@
   public IP in the Azure portal). Must already resolve to this VM.
 
 .PARAMETER AuthMode
-  entra (default): Copilot users sign in with their Microsoft work account; the server checks the sign-in and makes
+  entra (default): users sign in with their Microsoft work account; the server checks the sign-in and makes
            WebCenter calls with one WebCenter service account (you'll be asked for its username and password).
   oauth:   each user signs in to WebCenter with their own account (needs WebCenter 26.07+ with OAuth enabled).
   service: shared API key + service account. Testing only.
@@ -166,7 +166,7 @@ if ((Test-Path $configFile) -and -not $Reconfigure) {
     if ($RequiredRole) { $lines += "ENTRA_REQUIRED_ROLE=$RequiredRole" }
   }
   if ($AuthMode -eq "service" -or $AuthMode -eq "entra") {
-    Write-Host "    WebCenter calls will run as this service account: Copilot users will see what it can see." -ForegroundColor Yellow
+    Write-Host "    WebCenter calls will run as this service account: users will see what it can see." -ForegroundColor Yellow
     $svcUser = Read-Host "    WebCenter service account username"
     $sec = Read-Host "    WebCenter service account password" -AsSecureString
     $svcPass = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
@@ -278,9 +278,9 @@ else { Warn "https://$Hostname isn't answering yet. Check the Azure network secu
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 
 Write-Host ""
-Write-Host "MCP server URL for Copilot Studio:  https://$Hostname/mcp" -ForegroundColor Green
+Write-Host "MCP server URL:  https://$Hostname/mcp" -ForegroundColor Green
 if ($apiKeyToShow) {
   Write-Host "API key (shown once, copy it now):   $apiKeyToShow" -ForegroundColor Yellow
-  Write-Host "In Copilot Studio use API key authentication, header name: x-api-key" -ForegroundColor Yellow
+  Write-Host "Header name: x-api-key" -ForegroundColor Yellow
 }
 Write-Host "Logs: $InstallDir\logs    Settings: $configFile"

@@ -29,8 +29,7 @@
 
 .EXAMPLE
   .\deploy.ps1 -AddAudience api://auth-<registration-guid>/<client-id>
-  Adds a token audience (e.g. the Application ID URI the Teams Developer Portal gives the Copilot agent's
-  Entra SSO registration) without touching anything else or asking for secrets.
+  Adds a token audience without touching anything else or asking for secrets.
 #>
 [CmdletBinding()]
 param(
@@ -170,8 +169,8 @@ if ($AuthMode -eq "entra") {
 }
 $apiKey = $null
 if ($AuthMode -ne "oauth") {
-  Warn "WebCenter calls will run as this service account: Copilot users will see what it can see."
-  if ($PrintSpec) { $svcUser = "COPILOT_SVC"; $svcPass = "<masked>" } else {
+  Warn "WebCenter calls will run as this service account: users will see what it can see."
+  if ($PrintSpec) { $svcUser = "<masked>"; $svcPass = "<masked>" } else {
     $svcUser = Read-Host "    WebCenter service account username"
     $svcPass = Plain (Read-Host "    WebCenter service account password" -AsSecureString)
   }
@@ -278,7 +277,6 @@ else { Warn "https://$fqdn/healthz isn't answering yet. Check: az containerapp l
 
 Write-Host ""
 Write-Host "MCP server URL:  https://$fqdn/mcp" -ForegroundColor Green
-Write-Host "Next: build the Copilot agent with copilot-agent\build-agent-package.ps1 -ServerUrl https://$fqdn (see docs/COPILOT-SETUP.md)." 
 if ($apiKey) { Write-Host "API key (shown once):  $apiKey   (header: x-api-key)" -ForegroundColor Yellow }
 Write-Host "Logs and audit trail:  az containerapp logs show -n $AppName -g $ResourceGroup --follow"
 Write-Host "It scales to zero when idle; the first request after a quiet period takes a few seconds."
