@@ -1,5 +1,5 @@
 ## Esko WebCenter MCP 1.2.1
-
+- REMOVED COPILOT SUPPORT 4 DECLARITIVE AGENTS
 - `deploy-containerapp.ps1 -AddAudience <uri>` adds an accepted token audience without redeploying or re-entering secrets.
 - `-Audience` (both scripts) now accepts a comma-separated list.
 
