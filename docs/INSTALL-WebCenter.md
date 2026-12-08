@@ -1,6 +1,6 @@
 # Installing Esko WebCenter tools for Claude
 
-This adds read-only WebCenter access to Claude Desktop.
+This adds READ ONLY WebCenter access to Claude Desktop or code.
 
 ## prequisites:
 
